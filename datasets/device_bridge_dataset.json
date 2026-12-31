@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "intents": {
+    "print_selected": [
+      "ඔය post ටික print කරන්න",
+      "select කරපු photos ටික print කරන්න",
+      "මේ text එක printer එකට යවන්න",
+      "ඔය ටික වෙන වෙනම print කරන්න",
+      "Print these posts",
+      "Print the selected photos",
+      "Send selected items to the printer",
+      "Print each selected image separately"
+    ],
+    "copy_to_usb": [
+      "ඔය USB pen එකට ඔය select කරපු ටික copy කරන්න",
+      "select කරපු files ටික pen drive එකට දාන්න",
+      "මේ photos ටික USB storage එකට copy කරන්න",
+      "Copy the selected files to the USB pen",
+      "Transfer selected items to USB drive",
+      "Save selected files into ARISE_Transfers on USB"
+    ],
+    "send_serial_data": [
+      "serial device එකට මේ data ටික යවන්න",
+      "COM port එකට command එක යවන්න",
+      "Arduino එකට select කරපු text එක යවන්න",
+      "Send data to the serial device",
+      "Write selected text to COM port",
+      "Transmit payload over serial connection"
+    ],
+    "manage_device_permission": [
+      "Add Device settings පෙන්නන්න",
+      "මේ printer එක Allow කරන්න",
+      "USB pen එක Don't Allow කරන්න",
+      "අඳුරගත්ත devices ටික පෙන්නන්න",
+      "Show connected devices and permissions",
+      "Allow this printer in device settings",
+      "Set USB device permission to Don't Allow"
+    ]
+  }
+}

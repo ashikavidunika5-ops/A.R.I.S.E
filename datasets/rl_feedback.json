@@ -1,0 +1,74 @@
+{
+  "okay, open it.::open_url": {
+    "context": "Okay, open it.",
+    "action": "open_url",
+    "score": -1.0,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2026-12-28T11:55:23"
+  },
+  "okay, open the europass engineering file.::open_file": {
+    "context": "Okay, open the Europass engineering file.",
+    "action": "open_file",
+    "score": 1.0,
+    "positive": 1,
+    "negative": 0,
+    "updated_at": "2026-12-28T11:55:58"
+  },
+  "okay, print that.::type_text": {
+    "context": "Okay, print that.",
+    "action": "type_text",
+    "score": 1.0,
+    "positive": 1,
+    "negative": 0,
+    "updated_at": "2026-12-28T11:56:49"
+  },
+  "again, it's close the tab.::close_tab": {
+    "context": "Again, it's close the tab.",
+    "action": "close_tab",
+    "score": 1.0,
+    "positive": 1,
+    "negative": 0,
+    "updated_at": "2026-12-28T13:41:58"
+  },
+  "open the only erase mode.::open_url": {
+    "context": "open the only erase mode.",
+    "action": "open_url",
+    "score": -1.0,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2026-12-28T13:42:25"
+  },
+  "start on layer risk mode.::chat": {
+    "context": "start on layer risk mode.",
+    "action": "chat",
+    "score": -1.0,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2026-12-29T10:50:09"
+  },
+  "introduce yourself.::chat": {
+    "context": "Introduce yourself.",
+    "action": "chat",
+    "score": 2.0,
+    "positive": 2,
+    "negative": 0,
+    "updated_at": "2026-12-30T15:55:58"
+  },
+  "ok open it.::open_url": {
+    "context": "ok open it.",
+    "action": "open_url",
+    "score": -0.35,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2026-12-31T10:54:51"
+  },
+  "ok, open it.::open_url": {
+    "context": "ok, open it.",
+    "action": "open_url",
+    "score": -0.35,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2026-12-31T10:54:51"
+  }
+}

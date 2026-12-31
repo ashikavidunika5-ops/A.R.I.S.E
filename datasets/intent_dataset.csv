@@ -1,0 +1,37 @@
+command,intent
+youtube eke sinduwak danna,play_media
+play music on youtube,play_media
+youtube gihin alan walker faded play kerenna,play_media
+sinduwak play kerenna,play_media
+play video on youtube,play_media
+youtube eke video ekk balanna ona,play_media
+google eke search kerenna,open_url
+open google,open_url
+github.com ekata yanna,open_url
+chatgpt open kerenna,open_url
+browser eka open kerenna,open_url
+boss ta email ekk danna,send_email
+send an email to my boss,send_email
+email ekk yawanna ona,send_email
+amma ta whatsapp msg ekk danna,send_message
+send whatsapp message,send_message
+desktop eke thiyena file eka delete kerenna,delete_file
+delete this file,delete_file
+computer eka shutdown kerenna,system_shutdown
+desktop eke monawada thiyenne,list_files
+list files in downloads,list_files
+mage cv file eka hoyanna,find_file
+find file invoice,find_file
+arise file eka open kerenna,open_file
+open that file,open_file
+me file eka explain kerenna,explain_file
+calculator eka open kerenna,system_cmd
+notepad open kerenna,system_cmd
+skip ad click kerenna,vision_click
+close button eka click kerenna,vision_click
+tab eka wahanna,close_tab
+okkoma tabs close kerenna,close_all_tabs
+kohomada arise,chat
+who are you,chat
+thank you arise,sleep
+stop listening,sleep

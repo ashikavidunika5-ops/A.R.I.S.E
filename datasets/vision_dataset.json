@@ -1,0 +1,67 @@
+[
+  {
+    "intent": "describe_screen",
+    "lang": "si",
+    "triggers": [
+      "මේ screen එකේ තියෙන්නේ මොකක්ද", "screen එක බලන්න", "මොකක්ද මේ පේන්නේ",
+      "මේ error එක මොකක්ද", "මොකක්ද වෙලා තියෙන්නේ", "විස්තර කරන්න මේක",
+      "screen eke monawada thiyenne", "meka mokakda", "balanna screen eka", "error eka mokakda"
+    ]
+  },
+  {
+    "intent": "describe_screen",
+    "lang": "en",
+    "triggers": [
+      "what is on my screen", "read the screen", "analyze this interface",
+      "what is this error", "describe what you see", "look at my screen", "whats on screen"
+    ]
+  },
+  {
+    "intent": "ui_click",
+    "lang": "si",
+    "triggers": [
+      "button එක click කරන්න", "ඔතන click කරන්න", "skip ad ඔබන්න",
+      "download button එක ඔබන්න", "cross එක click කරන්න", "accept කරන්න",
+      "click kerenne", "obanna", "button eka click karanna", "skip karanna"
+    ]
+  },
+  {
+    "intent": "ui_click",
+    "lang": "en",
+    "triggers": [
+      "click the button", "press skip ad", "click download",
+      "click on that", "tap the close icon", "press enter on screen", "click accept"
+    ]
+  },
+  {
+    "intent": "check_download",
+    "lang": "si",
+    "triggers": [
+      "download වෙලා ඉවරද", "කොච්චර download වෙලාද", "download එක බලන්න",
+      "මේක තාම download වෙනවද", "download wela iwarada", "kochchara wela yaida download wenna"
+    ]
+  },
+  {
+    "intent": "check_download",
+    "lang": "en",
+    "triggers": [
+      "is the download finished", "check download progress", "how much is downloaded",
+      "is it still downloading", "check my downloads"
+    ]
+  },
+  {
+    "intent": "check_media",
+    "lang": "si",
+    "triggers": [
+      "මොන සින්දුවද යන්නේ", "මේ වීඩියෝ එක මොකක්ද", "කවුද මේ සින්දුව කියන්නේ",
+      "mona sinduwada yanne", "video eka mokakda"
+    ]
+  },
+  {
+    "intent": "check_media",
+    "lang": "en",
+    "triggers": [
+      "what song is playing", "what video is this", "who is singing this", "check media player"
+    ]
+  }
+]

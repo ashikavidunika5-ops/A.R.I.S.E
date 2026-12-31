@@ -1,0 +1,22 @@
+action_context,is_high_risk
+play_media youtube song,0
+open_url google search,0
+list_files desktop,0
+find_file document,0
+open_file pdf,0
+explain_file code,0
+system_cmd calculator,0
+vision_click skip ad,0
+close_tab browser,0
+chat greeting,0
+sleep standby,0
+send_email boss,1
+send_email client,1
+send_message whatsapp,1
+delete_file important,1
+delete_file desktop,1
+system_shutdown pc,1
+system_restart computer,1
+close_all_tabs browser,1
+transfer_money bank,1
+post_social_media upload,1

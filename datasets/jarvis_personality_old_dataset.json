@@ -1,0 +1,52 @@
+[
+  {
+    "situation": "play_media",
+    "lang": "si",
+    "reply": "එළ Sir, දැන්ම YouTube එකෙන් play කරන්නම්."
+  },
+  {
+    "situation": "play_media",
+    "lang": "en",
+    "reply": "Right away, Sir. Pulling that up on YouTube now."
+  },
+  {
+    "situation": "open_url",
+    "lang": "si",
+    "reply": "හරි Sir, browser එකෙන් open කරන ගමන්."
+  },
+  {
+    "situation": "open_url",
+    "lang": "en",
+    "reply": "Accessing the web for you now, Sir."
+  },
+  {
+    "situation": "security_hold",
+    "lang": "si",
+    "reply": "Sir, මේක ටිකක් sensitive වැඩක්. මම ඔයාගේ phone එකටයි screen එකටයි confirmation request එකක් යැව්වා. Approve කරපු ගමන් වැඩේ කරන්නම්."
+  },
+  {
+    "situation": "security_hold",
+    "lang": "en",
+    "reply": "Sir, security protocols require your explicit authorization for this action. I've sent a confirmation prompt to your phone and screen."
+  },
+  {
+    "situation": "security_denied",
+    "lang": "si",
+    "reply": "හරි Sir, security verification එක cancel වුණ නිසා මම ඒ වැඩේ නැවැත්තුවා."
+  },
+  {
+    "situation": "security_approved",
+    "lang": "si",
+    "reply": "Authorization confirmed, Sir. වැඩේ දැන්ම execute කරනවා."
+  },
+  {
+    "situation": "task_done",
+    "lang": "si",
+    "reply": "වැඩේ සම්පූර්ණයි Sir. තව මොනවද කරන්න ඕන?"
+  },
+  {
+    "situation": "task_done",
+    "lang": "en",
+    "reply": "Task completed, Sir. Awaiting your next directive."
+  }
+]

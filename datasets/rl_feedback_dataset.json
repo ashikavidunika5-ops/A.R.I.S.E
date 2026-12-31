@@ -1,0 +1,122 @@
+[
+  {
+    "text": "හොඳයි නියමෙටම වැඩ කළා",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "හරියටම හරි ඒක තමයි මට ඕන වුණේ",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "සුපිරි උත්තරයක් බොහොම හොඳයි",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "ඔව් ඒ විදිහ හරිම හොඳයි",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "පට්ට ඒ වැඩේ හරියටම කළා",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "good job that worked well",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "nice that is exactly what I wanted",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "great response keep doing that",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "yes that action was right",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "awesome well done",
+    "intent": "positive_reward"
+  },
+  {
+    "text": "වැරදියි මම ඉල්ලුවේ ඒක නෙවෙයි",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "ඒ උත්තරේ හරි නෑ ආයෙත් බලන්න",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "නෑ ඒක නෙවෙයි කරන්න කිව්වේ",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "ඒ විදිහට කරන්න එපා වැරදියි",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "මේ ප්‍රතිචාරය හොඳ මදි",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "wrong action that is not what I asked",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "no that reply was incorrect",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "bad choice do not do that",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "that was wrong try a better option",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "not helpful wrong result",
+    "intent": "negative_reward"
+  },
+  {
+    "text": "RL ලකුණු reset කරන්න",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "ප්‍රතිචාර ලකුණු සේරම මකන්න",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "feedback scores ටික හිස් කරන්න",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "ඉගෙනගත්ත ලකුණු මුල ඉඳන් පටන් ගන්න",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "RL feedback දත්ත clear කරන්න",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "reset feedback scores",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "clear all RL reward points",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "delete saved feedback history",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "wipe reinforcement learning scores",
+    "intent": "reset_feedback"
+  },
+  {
+    "text": "reset bandit feedback data",
+    "intent": "reset_feedback"
+  }
+]

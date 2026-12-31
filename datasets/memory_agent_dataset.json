@@ -1,0 +1,162 @@
+[
+  {
+    "text": "මතක තියාගන්න හෙට උදේ USB cable එක ගේන්න ඕන",
+    "intent": "save_note"
+  },
+  {
+    "text": "මතක තියාගන්න ජනවාරි 10 presentation එකට backup mic එකක් ඕන",
+    "intent": "save_note"
+  },
+  {
+    "text": "මේක මතක තියාගන්න මගේ අලුත් project එකේ නම ARISE",
+    "intent": "save_note"
+  },
+  {
+    "text": "මතක තියාගන්න Arduino board එක මේසේ දකුණු ලාච්චුවේ තියෙන්නේ",
+    "intent": "save_note"
+  },
+  {
+    "text": "මතක තියාගන්න උත්තර කෙටියෙන් සහ පැහැදිලිව දෙන්න",
+    "intent": "save_note"
+  },
+  {
+    "text": "remember to bring the extra USB cable tomorrow morning",
+    "intent": "save_note"
+  },
+  {
+    "text": "remember my final project presentation is on January 10",
+    "intent": "save_note"
+  },
+  {
+    "text": "keep in mind the backup zip file is inside Documents",
+    "intent": "save_note"
+  },
+  {
+    "text": "note that I prefer short and clear replies",
+    "intent": "save_note"
+  },
+  {
+    "text": "save this note test voice ducking threshold at 0.25",
+    "intent": "save_note"
+  },
+  {
+    "text": "ඕක මතක තියාගන්න",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "ඔය උත්තරේ මතක තියාගන්න",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "ඔයා දැන් කියපු උත්තරේ save කරගන්න",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "කලින් කියපු අදහස මතක තියාගන්න",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "ඒ විස්තරේ මතකයේ තියාගන්න",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "remember that",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "save that answer",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "remember your last reply",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "keep that previous response in memory",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "save what you just said",
+    "intent": "save_last_reply"
+  },
+  {
+    "text": "මොනවද ඔයාට මතක",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "මම කලින් මතක තියාගන්න කියපු දේවල් කියන්න",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "USB cable එක කොහෙද කිව්වේ මතකද",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "මගේ project අදහස් මොනවද මතක තියෙන්නේ",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "මතකයේ තියෙන සටහන් පෙන්නන්න",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "what do you remember",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "show my saved long term notes",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "do you remember where I kept the USB cable",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "recall my project ideas from memory",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "tell me what I asked you to remember",
+    "intent": "recall_memory"
+  },
+  {
+    "text": "මතකය මකන්න",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "save කරපු සේරම සටහන් මකලා දාන්න",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "දිගුකාලීන මතකය හිස් කරන්න",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "මතක තියාගත්ත ඔක්කොම අමතක කරන්න",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "memory එකේ තියෙන ඒවා clear කරන්න",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "clear long term memory",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "forget all saved notes",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "delete everything in long term memory",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "reset my saved memory notes",
+    "intent": "clear_memory"
+  },
+  {
+    "text": "wipe all remembered items",
+    "intent": "clear_memory"
+  }
+]

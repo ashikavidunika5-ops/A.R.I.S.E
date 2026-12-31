@@ -1,0 +1,47 @@
+{
+  "devices": {
+    "printer:OneNote for Windows 10": {
+      "name": "OneNote for Windows 10",
+      "type": "printer",
+      "target": "OneNote for Windows 10",
+      "permission": "Don't Allow"
+    },
+    "printer:OneNote (Desktop)": {
+      "name": "OneNote (Desktop)",
+      "type": "printer",
+      "target": "OneNote (Desktop)",
+      "permission": "Don't Allow"
+    },
+    "printer:HP Ink Tank 315 series (Copy 1)": {
+      "name": "HP Ink Tank 315 series (Copy 1)",
+      "type": "printer",
+      "target": "HP Ink Tank 315 series (Copy 1)",
+      "permission": "Allow"
+    },
+    "printer:Generic / Text Only": {
+      "name": "Generic / Text Only",
+      "type": "printer",
+      "target": "Generic / Text Only",
+      "permission": "Don't Allow"
+    },
+    "printer:Foxit Reader PDF Printer": {
+      "name": "Foxit Reader PDF Printer",
+      "type": "printer",
+      "target": "Foxit Reader PDF Printer",
+      "permission": "Don't Allow"
+    },
+    "printer:Fax": {
+      "name": "Fax",
+      "type": "printer",
+      "target": "Fax",
+      "permission": "Don't Allow"
+    },
+    "printer:Export to WPS PDF": {
+      "name": "Export to WPS PDF",
+      "type": "printer",
+      "target": "Export to WPS PDF",
+      "permission": "Don't Allow"
+    }
+  },
+  "active_device_id": null
+}
