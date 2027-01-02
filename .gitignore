@@ -3,3 +3,5 @@
 *_backup.py 
 __pycache__/ 
 *.pyc
+*.onnx
+test_agent*.py

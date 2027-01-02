@@ -34,8 +34,8 @@ from ui_graphics import VolumetricCoreRenderer, generate_genuine_app_icon, build
 # ==========================================================
 # API KEYS & PERSISTENT USER SETTINGS
 # ==========================================================
-GEMINI_API_KEY = "your_AQ._key"
-GROQ_API_KEY = "your_gsk__key"
+GEMINI_API_KEY = "ENTER_GEMINI_API_KEY"
+GROQ_API_KEY = "ENTER_GROQ_API_KEY"
 NTFY_SECURITY_TOPIC = "arise_security_sir_7744"
 CONFIG_FILE = "arise_settings.json"
 
@@ -1164,19 +1164,33 @@ class AriseUltraApp(ctk.CTk):
 
 
     def speak_streamed_and_remember(text, lang, speak_fn, ttl_sec=120.0):
+        _re = __import__("re")
+        _time = __import__("time")
         clean_text = (text or "").strip()
         if not clean_text:
             return ""
-        parts = [p.strip() for p in __import__("re").split(r"(?<=[.!?])\s+", clean_text) if p.strip()]
+        clean_text = _re.sub(
+            r"^(හරි\s+සර්|සර්!|සර්|Okay\s+sir|Sir!|Sir)(?![,.!?…])\s*",
+            r"\1... ",
+            clean_text,
+            flags=_re.IGNORECASE,
+        )
+        if clean_text[-1] not in ".!?…":
+            clean_text = clean_text + "."
+        parts = [p.strip() for p in _re.split(r"(?<=[.!?…])\s+", clean_text) if p.strip()]
         spoken_chunks = []
-        for chunk in parts:
+        _time.sleep(0.08)
+        for idx, chunk in enumerate(parts):
+            if idx > 0:
+                _time.sleep(0.24)
             speak_fn(chunk, lang)
             spoken_chunks.append(chunk)
+        _time.sleep(0.10)
         full_reply = " ".join(spoken_chunks)
         globals().setdefault("_STREAM_RAM_MEMORY", __import__("collections").deque(maxlen=6)).append({
             "text": full_reply,
             "lang": lang,
-            "ts": __import__("time").monotonic(),
+            "ts": _time.monotonic(),
             "ttl": float(ttl_sec),
         })
         return full_reply

@@ -17,7 +17,7 @@ from train_wake_audio_nn import (
 )
 
 ADAPT_CACHE_PATH = MODEL_PATH.parent / "wake_adapt_cache.pkl"
-WAKE_THRESHOLD = 0.65
+WAKE_THRESHOLD = 0.55
 CONVERSATION_WINDOW_SEC = 10.0
 MAX_ADAPT_SAMPLES = 80
 RETRAIN_EVERY = 5

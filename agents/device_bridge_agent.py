@@ -275,15 +275,17 @@ class DeviceBridgeAgent:
             )
 
         print(f"[Print Guard] Ready to print:\n  File: {path.name}\n  Path: {path}")
-        confirm = input("Type 'PRINT' to confirm (anything else cancels): ").strip()
-        if confirm != "PRINT":
-            print("[Print Guard] Cancelled by user.")
-            return self._reply(
-                lang,
-                f"'{path.name}' print කිරීම අවලංගු කළා.",
-                f"Cancelled printing '{path.name}'.",
-                action_type="print_selected",
-            )
+        import time as _p_time
+        self._pending_print_path = str(path)
+        self._pending_print_ts = _p_time.monotonic()
+        print(f"[Print Guard] Waiting for voice confirmation: {path.name}")
+        return self._reply(
+            lang,
+            f"සර්... {path.name} ගොනුව print කරන්නද?",
+            f"Sir... should I print {path.name}?",
+            action_type="print_selected",
+        )
+
 
         if os.name == "nt":
             os.startfile(str(path), "print")

@@ -4,8 +4,8 @@
     "action": "open_url",
     "score": -1.0,
     "positive": 0,
-    "negative": 1,
-    "updated_at": "2026-12-28T11:55:23"
+    "negative": 3,
+    "updated_at": "2027-01-01T21:23:14"
   },
   "okay, open the europass engineering file.::open_file": {
     "context": "Okay, open the Europass engineering file.",
@@ -70,5 +70,61 @@
     "positive": 0,
     "negative": 1,
     "updated_at": "2026-12-31T10:54:51"
+  },
+  "okay open it.::open_url": {
+    "context": "okay open it.",
+    "action": "open_url",
+    "score": -0.577,
+    "positive": 0,
+    "negative": 2,
+    "updated_at": "2027-01-01T21:23:14"
+  },
+  "ok google::open_url": {
+    "context": "ok google",
+    "action": "open_url",
+    "score": -0.35,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2027-01-01T21:21:05"
+  },
+  "tablet is file.::find_file": {
+    "context": "tablet is file.",
+    "action": "find_file",
+    "score": -0.35,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2027-01-01T22:56:16"
+  },
+  "yes.::chat": {
+    "context": "yes.",
+    "action": "chat",
+    "score": 0.35,
+    "positive": 1,
+    "negative": 0,
+    "updated_at": "2027-01-01T22:57:21"
+  },
+  "okay can you find the connector please::find_file": {
+    "context": "okay can you find the connector please",
+    "action": "find_file",
+    "score": -0.35,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2027-01-01T23:00:35"
+  },
+  "okay, can you find the connector please?::find_file": {
+    "context": "Okay, can you find the connector please?",
+    "action": "find_file",
+    "score": -0.35,
+    "positive": 0,
+    "negative": 1,
+    "updated_at": "2027-01-01T23:00:35"
+  },
+  "okay.::chat": {
+    "context": "okay.",
+    "action": "chat",
+    "score": 0.35,
+    "positive": 1,
+    "negative": 0,
+    "updated_at": "2027-01-01T23:15:03"
   }
 }

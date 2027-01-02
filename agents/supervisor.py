@@ -171,7 +171,7 @@ class AriseSupervisor:
                     "action_type": "standby",
                     "media_standby": True,
                 }
-            user_command = _only_re.sub(r"(?<!\w)arise(?!\w)", "", _raw_cmd, flags=_only_re.IGNORECASE).strip(" ,.-")
+            user_command = _only_re.sub(r"(?<!\w)arise(?!\w)", "", _raw_cmd, flags=_only_re.IGNORECASE).strip(" ,.")
             if not user_command:
                 return {
                     "reply": "Yes, Sir.",
@@ -212,6 +212,185 @@ class AriseSupervisor:
             }
         self.rl_agent.record_outcome(user_command, action_type)
 
+        if not hasattr(self, "research_agent"):
+            from agents.research_agent import ResearchAgent as _ResearchAgent
+            self.research_agent = _ResearchAgent()
+        if self.research_agent.should_research(user_command):
+            _research_res = self.research_agent.research(
+                user_command,
+                lang=lang,
+                speak_callback=speak_callback,
+            )
+            return {
+                "reply": _research_res["reply"],
+                "language": lang,
+                "action_type": "research",
+                "media_standby": False,
+            }
+        import os as _ctx_os
+        import re as _ctx_re
+        import time as _ctx_time
+        import webbrowser as _ctx_web
+
+        _ctx_low = (user_command or "").lower().strip()
+        _ctx_now = _ctx_time.monotonic()
+        _ctx_ttl = 120.0
+
+        _ctx_find_match = _ctx_re.search(
+            r"(?:find|locate|where\s+is|search\s+for)\s+(?:the\s+|my\s+)?(.+?)(?:\s+(?:file|folder|directory))?[.?!]*$",
+            _ctx_low,
+        )
+        if not _ctx_find_match:
+            _ctx_find_match = _ctx_re.search(
+                r"^(.+?)\s+(?:file|folder|ෆයිල්|ගොනුව)?\s*(?:koheda|ko|කොහෙද|කෝ)[.?!]*$",
+                _ctx_low,
+            )
+        if _ctx_find_match:
+            _ctx_candidate = _ctx_find_match.group(1).strip(" '\".,?!")
+            if len(_ctx_candidate) >= 2:
+                self._last_found_name = _ctx_candidate
+                self._last_found_ts = _ctx_now
+
+        _ctx_open_ref = _ctx_re.search(
+            r"\b(?:open\s+(?:it|that|this|that\s+file|that\s+folder)|ඒක\s+අරින්න|එය\s+අරින්න)\b",
+            _ctx_low,
+        )
+
+        if _ctx_open_ref:
+            _saved_name = getattr(self, "_last_found_name", "")
+            _saved_ts = float(getattr(self, "_last_found_ts", 0.0))
+            if _saved_name and (_ctx_now - _saved_ts) <= _ctx_ttl:
+                import difflib as _ctx_diff
+                _matched_path = ""
+                _best_score = 0.0
+                _q_words = [w.rstrip("s") for w in _ctx_re.findall(r"[a-z0-9\u0d80-\u0dff]+", _saved_name.lower()) if len(w) >= 2]
+                _q_norm = " ".join(_q_words)
+                _roots = [
+                    _ctx_os.path.join(_ctx_os.path.expanduser("~"), "Desktop"),
+                    _ctx_os.path.join(_ctx_os.path.expanduser("~"), "Downloads"),
+                    _ctx_os.path.join(_ctx_os.path.expanduser("~"), "Documents"),
+                ]
+                for _root in _roots:
+                    if not _ctx_os.path.isdir(_root):
+                        continue
+                    for _cur, _dirs, _files in _ctx_os.walk(_root):
+                        _depth = _cur[len(_root):].count(_ctx_os.sep)
+                        if _depth > 3:
+                            _dirs[:] = []
+                            continue
+                        for _entry in _files + _dirs:
+                            _stem = _ctx_os.path.splitext(_entry)[0].lower()
+                            _e_words = [w.rstrip("s") for w in _ctx_re.findall(r"[a-z0-9\u0d80-\u0dff]+", _stem) if len(w) >= 2]
+                            if not _e_words:
+                                continue
+                            _e_norm = " ".join(_e_words)
+                            if _q_norm and (_q_norm == _e_norm or _q_norm in _e_norm):
+                                _score = 1.0
+                            else:
+                                _seq = _ctx_diff.SequenceMatcher(None, _q_norm, _e_norm).ratio()
+                                _word_best = 0.0
+                                for _qw in _q_words:
+                                    for _ew in _e_words:
+                                        _r = _ctx_diff.SequenceMatcher(None, _qw, _ew).ratio()
+                                        if _r > _word_best:
+                                            _word_best = _r
+                                _score = max(_seq, _word_best * 0.9)
+                            if _score > _best_score:
+                                _best_score = _score
+                                _matched_path = _ctx_os.path.join(_cur, _entry)
+                if _best_score < 0.45:
+                    _matched_path = ""
+
+                if _matched_path:
+                    _ctx_os.startfile(_matched_path)
+                    _leaf = _ctx_os.path.basename(_matched_path)
+                    _reply = (
+                        f"සර්... {_leaf} විවෘත කළා."
+                        if lang == "si"
+                        else f"Sir... opened {_leaf}."
+                    )
+                    return {
+                        "reply": _reply,
+                        "language": lang,
+                        "action_type": "open_file",
+                        "media_standby": False,
+                    }
+
+            _ra = getattr(self, "research_agent", None)
+            _ra_url = getattr(_ra, "last_url", "") if _ra else ""
+            if _ra_url:
+                _ctx_web.open(_ra_url)
+                _reply = (
+                    "සර්... හොයාගත්තු වෙබ් පිටුව විවෘත කළා."
+                    if lang == "si"
+                    else "Sir... opened the page I found."
+                )
+                return {
+                    "reply": _reply,
+                    "language": lang,
+                    "action_type": "open_url",
+                    "media_standby": False,
+                }
+
+        _db_agent = next(
+            (_obj for _obj in self.__dict__.values() if getattr(_obj, "_pending_print_path", "")),
+            None,
+        )
+        _pending_print = getattr(_db_agent, "_pending_print_path", "") if _db_agent else ""
+        _pending_print_ts = float(getattr(_db_agent, "_pending_print_ts", 0.0)) if _db_agent else 0.0
+        if _pending_print and (_ctx_now - _pending_print_ts) <= 60.0:
+            _print_clean = _ctx_low.strip(" .,!?\"'")
+            _print_yes = (
+                "yes",
+                "yeah",
+                "yep",
+                "ok",
+                "okay",
+                "yes print",
+                "confirm print",
+                "confirm",
+                "print it",
+                "ok print",
+                "okay print",
+                "ඔව්",
+                "හරි",
+                "print කරන්න",
+            )
+            _print_no = (
+                "no",
+                "nope",
+                "cancel",
+                "cancel print",
+                "don't print",
+                "do not print",
+                "stop",
+                "එපා",
+            )
+            if any(_print_clean == w or w in _print_clean for w in _print_no):
+                _db_agent._pending_print_path = ""
+                _db_agent._pending_print_ts = 0.0
+                return {
+                    "reply": "සර්... print කිරීම අවලංගු කළා." if lang == "si" else "Sir... cancelled printing.",
+                    "language": lang,
+                    "action_type": "print_selected",
+                    "media_standby": False,
+                }
+            if any(_print_clean == w or w in _print_clean for w in _print_yes):
+                _db_agent._pending_print_path = ""
+                _db_agent._pending_print_ts = 0.0
+                _ctx_os.startfile(_pending_print, "print")
+                _ctx_time.sleep(1.5)
+                _u32 = __import__("ctypes").windll.user32
+                _u32.keybd_event(0x0d, 0, 0, 0)
+                _ctx_time.sleep(0.05)
+                _u32.keybd_event(0x0d, 0, 0x0002, 0)
+                _pname = _ctx_os.path.basename(_pending_print)
+                return {
+                    "reply": f"සර්... {_pname} print කරන්න යැව්වා." if lang == "si" else f"Sir... sent {_pname} to the printer.",
+                    "language": lang,
+                    "action_type": "print_selected",
+                    "media_standby": False,
+                }
 
 
         # Check Universal Stop / Vision overrides

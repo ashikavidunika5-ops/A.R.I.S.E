@@ -231,6 +231,10 @@ class ActionExecutionAgent:
                 pyautogui.hotkey("ctrl", "w")
                 return "Closed current browser tab."
 
+            safe_close_reply = self.handle_safe_close(f"{action} {target or ''} {details or ''}", lang)
+            if safe_close_reply is not None:
+                return safe_close_reply
+
             elif action == "close_all_tabs":
                 pyautogui.hotkey("ctrl", "shift", "w")
                 return "Closed all browser tabs."
@@ -534,3 +538,133 @@ Return ONLY valid JSON:
             if lang == "si":
                 return f"සර්, '{top_path.name}' open කරද්දී දෝෂයක් ආවා: {exc}"
             return f"Sir, failed to open '{top_path.name}': {exc}"
+    def handle_safe_close(self, command_text: str, lang: str = "en"):
+        import ctypes
+        import subprocess
+        import time
+
+        text = (command_text or "").lower().strip()
+        is_si = lang == "si"
+
+        browser_procs = {
+            "chrome.exe",
+            "msedge.exe",
+            "firefox.exe",
+            "brave.exe",
+            "opera.exe",
+            "vivaldi.exe",
+        }
+        doc_procs = {
+            "notepad.exe",
+            "notepad++.exe",
+            "winword.exe",
+            "excel.exe",
+            "powerpnt.exe",
+            "acrord32.exe",
+            "acrobat.exe",
+        }
+
+        user32 = ctypes.windll.user32
+        kernel32 = ctypes.windll.kernel32
+        wm_close = 0x0010
+        wm_keydown = 0x0100
+        wm_keyup = 0x0101
+        vk_control = 0x11
+        vk_w = 0x57
+        keyeventf_keyup = 0x0002
+        process_query_limited = 0x1000
+
+        def _get_exe_name(hwnd) -> str:
+            pid = ctypes.c_ulong(0)
+            user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+            if not pid.value:
+                return ""
+            handle = kernel32.OpenProcess(process_query_limited, False, pid.value)
+            if not handle:
+                return ""
+            try:
+                buf = ctypes.create_unicode_buffer(260)
+                size = ctypes.c_ulong(260)
+                if kernel32.QueryFullProcessImageNameW(handle, 0, buf, ctypes.byref(size)):
+                    return buf.value.rsplit("\\", 1)[-1].lower()
+                return ""
+            finally:
+                kernel32.CloseHandle(handle)
+
+        def _get_class_name(hwnd) -> str:
+            buf = ctypes.create_unicode_buffer(128)
+            user32.GetClassNameW(hwnd, buf, 128)
+            return buf.value
+
+        def _send_ctrl_w() -> None:
+            user32.keybd_event(vk_control, 0, 0, 0)
+            user32.keybd_event(vk_w, 0, 0, 0)
+            time.sleep(0.03)
+            user32.keybd_event(vk_w, 0, keyeventf_keyup, 0)
+            user32.keybd_event(vk_control, 0, keyeventf_keyup, 0)
+
+        has_all = any(k in text for k in ("all", "oll", "ඔක්කොම", "සියලු"))
+        has_tab = any(k in text for k in ("tab", "ටැබ්"))
+        has_browser = any(k in text for k in ("browser", "chrome", "edge", "brave", "firefox", "opera", "බ්‍රව්සර්"))
+        has_file = any(k in text for k in ("file", "fille", "folder", "ගොනු", "ෆයිල්"))
+        has_close = any(k in text for k in ("off", "close", "වහන්න", "වසන්න"))
+
+        if not has_close:
+            return None
+
+        if has_all and has_tab:
+            closed = 0
+            for _ in range(25):
+                hwnd = user32.GetForegroundWindow()
+                if not hwnd or _get_exe_name(hwnd) not in browser_procs:
+                    break
+                _send_ctrl_w()
+                closed += 1
+                time.sleep(0.12)
+            if closed == 0:
+                return "සර්, ඉස්සරහ browser window එකක් විවෘතව නැහැ." if is_si else "No active browser window is open."
+            return "සර්, active browser එකේ tabs ඔක්කොම වැහුවා." if is_si else "Closed all tabs in the active browser window."
+
+        if has_all and has_browser:
+            for proc in browser_procs:
+                subprocess.run(
+                    ["taskkill", "/IM", proc],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=0x08000000,
+                )
+            return "සර්, විවෘතව තිබුණු browser windows ඔක්කොම වැහුවා." if is_si else "Closed all open browser windows."
+
+        if has_all and has_file:
+            targets = []
+            enum_proc_type = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+            def _collect(hwnd, _lparam):
+                if not user32.IsWindowVisible(hwnd):
+                    return True
+                cls_name = _get_class_name(hwnd)
+                exe_name = _get_exe_name(hwnd)
+                if cls_name == "CabinetWClass" or exe_name in doc_procs:
+                    targets.append(hwnd)
+                return True
+
+            user32.EnumWindows(enum_proc_type(_collect), 0)
+            for hwnd in targets:
+                user32.PostMessageW(hwnd, wm_close, 0, 0)
+            return "සර්, විවෘතව තිබුණු folder සහ file windows වැහුවා." if is_si else "Closed all open folder and file windows."
+
+        if has_tab:
+            hwnd = user32.GetForegroundWindow()
+            if hwnd and _get_exe_name(hwnd) in browser_procs:
+                _send_ctrl_w()
+                return "සර්, දැනට තිබුණු tab එක වැහුවා." if is_si else "Closed the current tab."
+            return "සර්, ඉස්සරහ browser tab එකක් නැහැ." if is_si else "No active browser tab is open."
+
+        if has_browser:
+            hwnd = user32.GetForegroundWindow()
+            if hwnd and _get_exe_name(hwnd) in browser_procs:
+                user32.PostMessageW(hwnd, wm_close, 0, 0)
+                return "සර්, දැනට තිබුණු browser window එක වැහුවා." if is_si else "Closed the active browser window."
+            return "සර්, ඉස්සරහ browser window එකක් නැහැ." if is_si else "No active browser window is open."
+
+        return None
